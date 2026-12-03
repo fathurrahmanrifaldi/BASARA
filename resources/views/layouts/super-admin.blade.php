@@ -12,12 +12,15 @@
 <style>
 :root {
   --sidebar-w: 248px;
-  --indigo:        #4f46e5;
-  --indigo-light:  #e0e7ff;
-  --indigo-dark:   #3730a3;
-  --sidebar-bg:    #0d0f1a;
-  --sidebar-hover: #1a1d2e;
-  --sidebar-active:#1e2240;
+  --green:         #16a34a;
+  --green-light:   #dcfce7;
+  --green-dark:    #15803d;
+  --indigo:        #16a34a;
+  --indigo-light:  #dcfce7;
+  --indigo-dark:   #15803d;
+  --sidebar-bg:    #0f172a;
+  --sidebar-hover: #1e293b;
+  --sidebar-active:#14532d;
 }
 * { font-family: 'Inter', 'Segoe UI', sans-serif; }
 body { background: #f1f5f9; }
@@ -31,12 +34,12 @@ body { background: #f1f5f9; }
   display: flex; flex-direction: column;
   z-index: 100;
   transition: transform .3s;
-  box-shadow: 2px 0 20px rgba(79,70,229,.12);
+  box-shadow: 2px 0 20px rgba(22,163,74,.1);
 }
 .sidebar-brand {
   padding: 20px 20px 16px;
-  border-bottom: 1px solid #1a1d2e;
-  background: linear-gradient(135deg, #1a1d2e 0%, #141628 100%);
+  border-bottom: 1px solid #1e293b;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
 }
 .sidebar-icon {
     width: 56px;
@@ -55,7 +58,7 @@ body { background: #f1f5f9; }
 .sidebar-brand small { color: #6b7280; font-size: 11px; }
 .role-badge {
   display: inline-flex; align-items: center; gap: 4px;
-  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+  background: linear-gradient(90deg, #16a34a, #15803d);
   color: #fff; font-size: 9px; font-weight: 700;
   padding: 2px 8px; border-radius: 20px; letter-spacing: .6px;
   text-transform: uppercase; margin-top: 6px;
@@ -75,17 +78,17 @@ body { background: #f1f5f9; }
   text-decoration: none;
   border-radius: 0;
 }
-.sidebar-nav .nav-link:hover { color: #e0e7ff; background: var(--sidebar-hover); }
+.sidebar-nav .nav-link:hover { color: #fff; background: var(--sidebar-hover); }
 .sidebar-nav .nav-link.active {
-  color: #c7d2fe;
-  background: linear-gradient(90deg, rgba(79,70,229,.25), transparent);
-  border-left: 3px solid var(--indigo);
+  color: #fff;
+  background: linear-gradient(90deg, rgba(22,163,74,.22), transparent);
+  border-left: 3px solid var(--green);
   font-weight: 600;
 }
 .sidebar-nav .nav-link i { font-size: 16px; width: 20px; text-align: center; }
 .sidebar-footer {
   padding: 12px 16px;
-  border-top: 1px solid #1a1d2e;
+  border-top: 1px solid #1e293b;
 }
 
 /* ── Main ── */
@@ -106,13 +109,13 @@ body { background: #f1f5f9; }
 }
 .avatar {
   width: 34px; height: 34px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--indigo) 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
   color: #fff; display: flex; align-items: center; justify-content: center;
   font-size: 13px; font-weight: 700;
-  box-shadow: 0 2px 8px rgba(79,70,229,.35);
+  box-shadow: 0 2px 8px rgba(22,163,74,.35);
 }
 .topbar-role-badge {
-  background: var(--indigo-light); color: var(--indigo-dark);
+  background: var(--green-light); color: var(--green-dark);
   font-size: 10px; font-weight: 700; padding: 2px 8px;
   border-radius: 20px; letter-spacing: .4px;
 }
@@ -170,7 +173,7 @@ body { background: #f1f5f9; }
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .sidebar { transform: translateX(-100%); }
-  .sidebar.show { transform: translateX(0); box-shadow: 4px 0 20px rgba(79,70,229,0.2); }
+  .sidebar.show { transform: translateX(0); box-shadow: 4px 0 20px rgba(22,163,74,0.2); }
   .main-content { margin-left: 0; }
   .topbar { padding: 0 16px; }
   .page-body { padding: 16px; }
@@ -210,7 +213,7 @@ body { background: #f1f5f9; }
        class="nav-link {{ request()->routeIs('super-admin.kelola-admin.*') ? 'active' : '' }}">
       <i class="bi bi-person-badge"></i> Kelola Petugas
       @php $totalAdmin = \App\Models\User::where('role','admin')->count(); @endphp
-      <span class="badge ms-auto" style="background:#1e2240;color:#818cf8;font-size:10px">{{ $totalAdmin }}</span>
+      <span class="badge ms-auto" style="background:#1e293b;color:#4ade80;font-size:10px">{{ $totalAdmin }}</span>
     </a>
     <a href="{{ route('super-admin.kategori.index') }}"
        class="nav-link {{ request()->routeIs('super-admin.kategori.*') ? 'active' : '' }}">
@@ -235,12 +238,12 @@ body { background: #f1f5f9; }
   </nav>
   <div class="sidebar-footer">
     <div style="font-size:11px;color:#6b7280;margin-bottom:8px;padding:0 4px">
-      Login sebagai: <strong style="color:#e0e7ff">{{ auth()->user()->name }}</strong>
+      Login sebagai: <strong style="color:#dcfce7">{{ auth()->user()->name }}</strong>
     </div>
     <form method="POST" action="{{ route('logout') }}">
       @csrf
       <button type="submit" class="btn btn-sm w-100"
-              style="background:#1a1d2e;color:#9ca3af;border:1px solid #2d3150;font-size:12.5px">
+              style="background:#1e293b;color:#9ca3af;border:1px solid #334155;font-size:12.5px">
         <i class="bi bi-box-arrow-left me-1"></i> Logout
       </button>
     </form>

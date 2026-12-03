@@ -1,0 +1,13 @@
+﻿
+Name                       
+----                       
+DatabaseSeeder.php         
+KategoriSampahSeeder.php   
+NasabahSeeder.php          
+PenarikanDanaSeeder.php    
+PenilaianSeeder.php        
+PenjualanPengepulSeeder.php
+PublikasiSeeder.php        
+TransaksiSeeder.php        
+
+

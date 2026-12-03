@@ -10,9 +10,29 @@ use Carbon\Carbon;
 
 class TransaksiController extends Controller {
 
-    public function index() {
-        $transaksi = Transaksi::with(['nasabah.user', 'admin'])
-            ->latest()->paginate(15);
+    public function index(Request $request) {
+        $query = Transaksi::with(['nasabah.user', 'admin']);
+
+        // Filter per tanggal spesifik (format YYYY-MM-DD)
+        if ($request->filled('tanggal')) {
+            $query->whereDate('tanggal', $request->tanggal);
+        }
+        // Filter per periode bulan (format YYYY-MM)
+        elseif ($request->filled('periode')) {
+            try {
+                $periode = Carbon::parse($request->periode);
+                $query->whereYear('tanggal', $periode->year)
+                      ->whereMonth('tanggal', $periode->month);
+            } catch (\Exception $e) {
+                $query->where('tanggal', 'like', $request->periode . '%');
+            }
+        }
+
+        $transaksi = $query->latest('tanggal')
+            ->latest('id')
+            ->paginate(15)
+            ->withQueryString();
+
         return view('admin.transaksi.index', compact('transaksi'));
     }
 

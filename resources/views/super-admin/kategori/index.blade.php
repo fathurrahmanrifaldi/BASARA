@@ -11,15 +11,15 @@
   </div>
   <a href="{{ route('super-admin.kategori.create') }}"
      class="btn d-flex align-items-center gap-2"
-     style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-weight:600;
-            border:none;padding:9px 18px;border-radius:10px;box-shadow:0 4px 12px rgba(79,70,229,.35)">
+     style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;font-weight:600;
+            border:none;padding:9px 18px;border-radius:10px;box-shadow:0 4px 12px rgba(22,163,74,.3)">
     <i class="bi bi-plus-circle-fill"></i> Tambah Kategori
   </a>
 </div>
 
 <div class="table-card">
   <div class="card-header">
-    <h6><i class="bi bi-tags me-2" style="color:#4f46e5"></i>Daftar Kategori ({{ $kategori->count() }})</h6>
+    <h6><i class="bi bi-tags me-2" style="color:#16a34a"></i>Daftar Kategori ({{ $kategori->count() }})</h6>
   </div>
   <table class="table mb-0">
     <thead>
@@ -51,7 +51,7 @@
             {{ $j['label'] }}
           </span>
         </td>
-        <td class="text-end" style="font-weight:700;color:#4f46e5;font-size:13.5px">
+        <td class="text-end" style="font-weight:700;color:#16a34a;font-size:13.5px">
           Rp {{ number_format($k->harga_per_kg, 0, ',', '.') }}
         </td>
         <td style="font-size:12px;color:#64748b;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
@@ -60,7 +60,7 @@
         <td class="text-center">
           <div class="d-flex justify-content-center gap-2">
             <a href="{{ route('super-admin.kategori.edit', $k) }}"
-               class="btn btn-sm" style="background:#e0e7ff;color:#4f46e5;font-weight:600;border:none;border-radius:8px">
+               class="btn btn-sm" style="background:#dcfce7;color:#15803d;font-weight:600;border:none;border-radius:8px">
               <i class="bi bi-pencil-fill"></i>
             </a>
             <form method="POST" action="{{ route('super-admin.kategori.destroy', $k) }}"

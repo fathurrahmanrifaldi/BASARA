@@ -64,7 +64,7 @@
             </select>
           </div>
           <button type="submit" class="btn"
-                  style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;
+                  style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;
                          font-weight:600;border:none;padding:9px 20px;border-radius:10px">
             <i class="bi bi-funnel-fill me-2"></i>Filter
           </button>
@@ -88,15 +88,15 @@
 {{-- RINGKASAN KEUANGAN --}}
 <div class="row g-3 mb-4">
   <div class="col-md-4">
-    <div class="stat-card" style="border-top:3px solid #4f46e5">
-      <div class="stat-icon mb-2" style="background:#e0e7ff"><i class="bi bi-collection" style="color:#4f46e5"></i></div>
+    <div class="stat-card" style="border-top:3px solid #16a34a">
+      <div class="stat-icon mb-2" style="background:#dcfce7"><i class="bi bi-collection" style="color:#16a34a"></i></div>
       <div class="stat-value">Rp {{ number_format($totalSetoran, 0, ',', '.') }}</div>
       <div class="stat-label">Total Setoran Nasabah</div>
     </div>
   </div>
   <div class="col-md-4">
-    <div class="stat-card" style="border-top:3px solid #16a34a">
-      <div class="stat-icon mb-2" style="background:#dcfce7"><i class="bi bi-cash-stack" style="color:#16a34a"></i></div>
+    <div class="stat-card" style="border-top:3px solid #0284c7">
+      <div class="stat-icon mb-2" style="background:#e0f2fe"><i class="bi bi-cash-stack" style="color:#0284c7"></i></div>
       <div class="stat-value">Rp {{ number_format($totalDicairkan, 0, ',', '.') }}</div>
       <div class="stat-label">Dana Dicairkan ke Nasabah</div>
     </div>
@@ -113,7 +113,7 @@
 {{-- AKTIVITAS PER PETUGAS --}}
 <div class="table-card mb-4">
   <div class="card-header">
-    <h6><i class="bi bi-person-badge me-2" style="color:#4f46e5"></i>Aktivitas per Petugas Lapangan</h6>
+    <h6><i class="bi bi-person-badge me-2" style="color:#16a34a"></i>Aktivitas per Petugas Lapangan</h6>
     <span style="font-size:12px;color:#64748b">
       {{ \Carbon\Carbon::create()->month($bulan)->translatedFormat('F') }} {{ $tahun }}
     </span>
@@ -131,11 +131,11 @@
       <tr>
         <td style="font-weight:600;font-size:13.5px">{{ $a->admin_name }}</td>
         <td class="text-center">
-          <span class="badge px-3" style="background:#e0e7ff;color:#4f46e5;border-radius:20px">
+          <span class="badge px-3" style="background:#dcfce7;color:#15803d;border-radius:20px">
             {{ $a->jumlah_transaksi }} transaksi
           </span>
         </td>
-        <td class="text-end" style="font-weight:700;color:#4f46e5">
+        <td class="text-end" style="font-weight:700;color:#16a34a">
           Rp {{ number_format($a->total_nilai, 0, ',', '.') }}
         </td>
       </tr>
@@ -151,7 +151,7 @@
   <div class="col-md-6">
     <div class="table-card">
       <div class="card-header">
-        <h6><i class="bi bi-graph-up me-2" style="color:#4f46e5"></i>Tren Nilai Setoran {{ $tahun }}</h6>
+        <h6><i class="bi bi-graph-up me-2" style="color:#16a34a"></i>Tren Nilai Setoran {{ $tahun }}</h6>
       </div>
       <div style="padding:20px"><canvas id="chartSetoran" height="130"></canvas></div>
     </div>
@@ -159,7 +159,7 @@
   <div class="col-md-6">
     <div class="table-card">
       <div class="card-header">
-        <h6><i class="bi bi-bar-chart-grouped me-2" style="color:#4f46e5"></i>Perbandingan Arus Keuangan {{ $tahun }}</h6>
+        <h6><i class="bi bi-bar-chart-grouped me-2" style="color:#16a34a"></i>Perbandingan Arus Keuangan {{ $tahun }}</h6>
       </div>
       <div style="padding:20px"><canvas id="chartPerbandingan" height="130"></canvas></div>
     </div>
@@ -169,7 +169,7 @@
 {{-- REKAP SETORAN NASABAH --}}
 <div class="table-card mb-4">
   <div class="card-header">
-    <h6><i class="bi bi-people me-2" style="color:#4f46e5"></i>Rekap Setoran Nasabah</h6>
+    <h6><i class="bi bi-people me-2" style="color:#16a34a"></i>Rekap Setoran Nasabah</h6>
   </div>
   <table class="table mb-0" id="tblSetoran">
     <thead>
@@ -184,8 +184,8 @@
       <tr>
         <td style="color:#94a3b8;font-size:13px">{{ $i+1 }}</td>
         <td style="font-weight:600;font-size:13px">{{ $r->name }}</td>
-        <td class="text-center"><span class="badge" style="background:#e0e7ff;color:#4f46e5;border-radius:20px">{{ $r->jumlah_setor }}x</span></td>
-        <td class="text-end" style="font-weight:700;color:#4f46e5">Rp {{ number_format($r->total_nilai, 0, ',', '.') }}</td>
+        <td class="text-center"><span class="badge" style="background:#dcfce7;color:#15803d;border-radius:20px">{{ $r->jumlah_setor }}x</span></td>
+        <td class="text-end" style="font-weight:700;color:#16a34a">Rp {{ number_format($r->total_nilai, 0, ',', '.') }}</td>
       </tr>
       @empty
       <tr><td colspan="4" class="text-center py-4" style="color:#94a3b8">Tidak ada data setoran</td></tr>
@@ -197,7 +197,7 @@
 {{-- REKAP PENARIKAN DANA --}}
 <div class="table-card mb-4">
   <div class="card-header">
-    <h6><i class="bi bi-cash-stack me-2" style="color:#4f46e5"></i>Rekap Penarikan Dana</h6>
+    <h6><i class="bi bi-cash-stack me-2" style="color:#16a34a"></i>Rekap Penarikan Dana</h6>
     <div class="d-flex gap-3" style="font-size:12px">
       <span style="color:#15803d">Cair: <strong>Rp {{ number_format($statPenarikan->total_disetujui,0,',','.') }}</strong></span>
       <span style="color:#d97706">Tunggu: <strong>Rp {{ number_format($statPenarikan->total_menunggu,0,',','.') }}</strong></span>
@@ -232,7 +232,7 @@
 {{-- REKAP PENJUALAN PENGEPUL --}}
 <div class="table-card mb-2">
   <div class="card-header">
-    <h6><i class="bi bi-shop me-2" style="color:#4f46e5"></i>Penjualan ke Pengepul</h6>
+    <h6><i class="bi bi-shop me-2" style="color:#16a34a"></i>Penjualan ke Pengepul</h6>
     <span style="font-size:12px;color:#64748b">
       {{ $statPengepul->jumlah_transaksi }} transaksi
       &nbsp;|&nbsp; Total tahun ini: <strong>Rp {{ number_format($statPengepul->total_tahun_ini,0,',','.') }}</strong>
@@ -247,7 +247,7 @@
       <tr>
         <td style="font-size:13px">{{ \Carbon\Carbon::parse($pg->tanggal_jual)->format('d M Y') }}</td>
         <td style="font-weight:600;font-size:13px">{{ $pg->admin_name }}</td>
-        <td class="text-end" style="font-weight:700;color:#4f46e5">Rp {{ number_format($pg->total_uang,0,',','.') }}</td>
+        <td class="text-end" style="font-weight:700;color:#16a34a">Rp {{ number_format($pg->total_uang,0,',','.') }}</td>
         <td style="font-size:12px;color:#64748b">{{ $pg->catatan ?: '-' }}</td>
       </tr>
       @empty
@@ -275,9 +275,9 @@ new Chart(document.getElementById('chartSetoran'), {
     labels: bulanNames,
     datasets: [{
       label: 'Nilai Setoran', data: setoranValues,
-      borderColor: '#4f46e5', backgroundColor: 'rgba(79,70,229,.1)',
+      borderColor: '#16a34a', backgroundColor: 'rgba(22,163,74,.1)',
       borderWidth: 2.5, fill: true, tension: 0.4,
-      pointBackgroundColor: '#4f46e5', pointRadius: 4
+      pointBackgroundColor: '#16a34a', pointRadius: 4
     }]
   },
   options: {
@@ -313,7 +313,7 @@ new Chart(document.getElementById('chartPerbandingan'), {
       {
         label: 'Setoran Nasabah',
         data: setoranPerBulan,
-        backgroundColor: 'rgba(79,70,229,.8)',
+        backgroundColor: 'rgba(22,163,74,.85)',
         borderRadius: 4, borderSkipped: false,
       },
       {
@@ -325,7 +325,7 @@ new Chart(document.getElementById('chartPerbandingan'), {
       {
         label: 'Penarikan Dana',
         data: penarikanPerBulan,
-        backgroundColor: 'rgba(22,163,74,.8)',
+        backgroundColor: 'rgba(2,132,199,.85)',
         borderRadius: 4, borderSkipped: false,
       }
     ]

@@ -10,24 +10,24 @@
     {{-- ══ INFO PROFIL ═══════════════════════════════════════════════════════ --}}
     <div class="table-card mb-4">
       <div class="card-header">
-        <h6><i class="bi bi-person-circle me-2" style="color:#4f46e5"></i>Informasi Profil</h6>
+        <h6><i class="bi bi-person-circle me-2" style="color:#16a34a"></i>Informasi Profil</h6>
       </div>
       <div style="padding:24px">
 
         {{-- Avatar & Role Badge --}}
         <div class="d-flex align-items-center gap-4 mb-5">
           <div style="width:72px;height:72px;border-radius:50%;
-                      background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);
+                      background:linear-gradient(135deg,#16a34a 0%,#15803d 100%);
                       display:flex;align-items:center;justify-content:center;
                       font-size:28px;font-weight:800;color:#fff;flex-shrink:0;
-                      box-shadow:0 4px 16px rgba(79,70,229,.4)">
+                      box-shadow:0 4px 16px rgba(22,163,74,.35)">
             {{ strtoupper(substr($user->name, 0, 1)) }}
           </div>
           <div>
             <div style="font-size:18px;font-weight:800;color:#0f172a">{{ $user->name }}</div>
             <div style="font-size:13px;color:#64748b;margin-top:2px">{{ $user->email }}</div>
             <span style="display:inline-flex;align-items:center;gap:4px;margin-top:6px;
-                         background:linear-gradient(90deg,#4f46e5,#7c3aed);color:#fff;
+                         background:linear-gradient(90deg,#16a34a,#15803d);color:#fff;
                          font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.6px">
               <i class="bi bi-shield-fill-check" style="font-size:9px"></i> SUPER ADMIN
             </span>
@@ -64,9 +64,9 @@
             </div>
           </div>
           <button type="submit" class="btn"
-                  style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;
+                  style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;
                          font-weight:700;border:none;padding:10px 28px;border-radius:10px;
-                         box-shadow:0 4px 12px rgba(79,70,229,.35)">
+                         box-shadow:0 4px 12px rgba(22,163,74,.3)">
             <i class="bi bi-check2-circle me-2"></i>Simpan Nama
           </button>
         </form>
@@ -76,7 +76,7 @@
     {{-- ══ UBAH PASSWORD ══════════════════════════════════════════════════════ --}}
     <div class="table-card">
       <div class="card-header">
-        <h6><i class="bi bi-key-fill me-2" style="color:#4f46e5"></i>Ubah Password</h6>
+        <h6><i class="bi bi-key-fill me-2" style="color:#16a34a"></i>Ubah Password</h6>
       </div>
       <div style="padding:24px">
 
@@ -153,9 +153,9 @@
           </div>
 
           <button type="submit" class="btn"
-                  style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;
+                  style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;
                          font-weight:700;border:none;padding:10px 28px;border-radius:10px;
-                         box-shadow:0 4px 12px rgba(79,70,229,.35)">
+                         box-shadow:0 4px 12px rgba(22,163,74,.3)">
             <i class="bi bi-shield-lock-fill me-2"></i>Ubah Password
           </button>
         </form>

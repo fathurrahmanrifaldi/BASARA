@@ -16,7 +16,7 @@
 
     <div class="table-card">
       <div class="card-header">
-        <h6><i class="bi bi-pencil-fill me-2" style="color:#4f46e5"></i>Edit Akun: {{ $admin->name }}</h6>
+        <h6><i class="bi bi-pencil-fill me-2" style="color:#16a34a"></i>Edit Akun: {{ $admin->name }}</h6>
         @if($admin->status === 'nonaktif')
           <span class="badge badge-nonaktif px-3 py-1" style="font-size:11px;border-radius:20px">Nonaktif</span>
         @else
@@ -86,9 +86,9 @@
 
           <div class="d-flex gap-2">
             <button type="submit" class="btn"
-                    style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;
+                    style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;
                            font-weight:700;border:none;padding:10px 28px;border-radius:10px;
-                           box-shadow:0 4px 12px rgba(79,70,229,.35)">
+                           box-shadow:0 4px 12px rgba(22,163,74,.3)">
               <i class="bi bi-check2-circle me-2"></i>Simpan Perubahan
             </button>
             <a href="{{ route('super-admin.kelola-admin.index') }}"

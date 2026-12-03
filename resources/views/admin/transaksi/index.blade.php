@@ -34,7 +34,14 @@
 @endif
 
 <div class="d-flex justify-content-between align-items-center mb-3">
-  <p class="text-muted mb-0" style="font-size:13px">Total {{ $transaksi->total() }} transaksi</p>
+  <p class="text-muted mb-0" style="font-size:13px">
+    Total {{ $transaksi->total() }} transaksi
+    @if(request('tanggal'))
+      <span class="text-dark fw-semibold">(Filter Tanggal: {{ \Carbon\Carbon::parse(request('tanggal'))->translatedFormat('d F Y') }})</span>
+    @elseif(request('periode'))
+      <span class="text-dark fw-semibold">(Filter Periode: {{ \Carbon\Carbon::parse(request('periode'))->translatedFormat('F Y') }})</span>
+    @endif
+  </p>
   <div class="d-flex gap-2">
     {{-- Tombol Import Excel --}}
     <button type="button" class="btn btn-sm" data-bs-toggle="modal" data-bs-target="#modalImport"
@@ -49,12 +56,43 @@
 </div>
 
 <div class="table-card">
-  <div class="card-header">
-    <h6>Daftar Transaksi</h6>
-    <form class="d-flex gap-2">
-      <input type="month" name="periode" value="{{ request('periode') }}"
-             class="form-control form-control-sm" style="border-radius:8px;width:160px">
-      <button class="btn btn-sm" style="background:#f1f5f9">Filter</button>
+  <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <div class="d-flex align-items-center gap-2">
+      <h6 class="mb-0">Daftar Transaksi</h6>
+      @if(request('tanggal'))
+        <span class="badge" style="background:#dcfce7;color:#15803d;font-size:11.5px;font-weight:600">
+          <i class="bi bi-calendar-check me-1"></i>{{ \Carbon\Carbon::parse(request('tanggal'))->translatedFormat('d M Y') }}
+        </span>
+      @elseif(request('periode'))
+        <span class="badge" style="background:#dcfce7;color:#15803d;font-size:11.5px;font-weight:600">
+          <i class="bi bi-calendar-check me-1"></i>{{ \Carbon\Carbon::parse(request('periode'))->translatedFormat('F Y') }}
+        </span>
+      @endif
+    </div>
+
+    <form method="GET" action="{{ route('admin.transaksi.index') }}" class="d-flex align-items-center gap-2 flex-wrap">
+      <div class="input-group input-group-sm" style="width:auto">
+        <select id="filterType" class="form-select form-select-sm" style="border-radius:8px 0 0 8px;font-size:12px;background:#f8fafc;width:auto">
+          <option value="bulan" {{ request('periode') || !request('tanggal') ? 'selected' : '' }}>Per Bulan</option>
+          <option value="tanggal" {{ request('tanggal') ? 'selected' : '' }}>Per Tanggal</option>
+        </select>
+        <input type="month" name="periode" id="inputPeriode" value="{{ request('periode') }}"
+               class="form-control form-control-sm" style="border-radius:0 8px 8px 0;width:150px;{{ request('tanggal') ? 'display:none;' : '' }}"
+               {{ request('tanggal') ? 'disabled' : '' }}>
+        <input type="date" name="tanggal" id="inputTanggal" value="{{ request('tanggal') }}"
+               class="form-control form-control-sm" style="border-radius:0 8px 8px 0;width:150px;{{ request('tanggal') ? '' : 'display:none;' }}"
+               {{ request('tanggal') ? '' : 'disabled' }}>
+      </div>
+
+      <button type="submit" class="btn btn-sm" style="background:#16a34a;color:#fff;border-radius:8px;font-size:12px">
+        <i class="bi bi-funnel me-1"></i>Filter
+      </button>
+
+      @if(request('periode') || request('tanggal'))
+        <a href="{{ route('admin.transaksi.index') }}" class="btn btn-sm" style="background:#f1f5f9;color:#475569;border-radius:8px;font-size:12px" title="Reset filter">
+          <i class="bi bi-x-circle me-1"></i>Reset
+        </a>
+      @endif
     </form>
   </div>
   <div class="table-responsive">
@@ -104,7 +142,17 @@
         </tr>
         @empty
         <tr>
-          <td colspan="7" class="text-center text-muted py-4">Belum ada transaksi.</td>
+          <td colspan="7" class="text-center text-muted py-4">
+            @if(request('periode') || request('tanggal'))
+              <div><i class="bi bi-search text-muted me-1" style="font-size:20px"></i></div>
+              <div class="mt-1">Tidak ada transaksi pada filter tanggal/periode yang dipilih.</div>
+              <a href="{{ route('admin.transaksi.index') }}" class="btn btn-sm btn-outline-secondary mt-2" style="border-radius:8px;font-size:12px">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Tampilkan Semua Transaksi
+              </a>
+            @else
+              Belum ada transaksi.
+            @endif
+          </td>
         </tr>
         @endforelse
       </tbody>
@@ -273,11 +321,39 @@
 
 @push('scripts')
 <script>
-// Tampilkan progress bar saat form submit
-document.getElementById('formImport').addEventListener('submit', function() {
-  document.getElementById('uploadProgress').style.display = 'block';
-  document.getElementById('btnImport').disabled = true;
-  document.getElementById('btnImport').innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Memproses...';
+// Toggle tipe filter kalender (Per Bulan vs Per Tanggal)
+document.addEventListener('DOMContentLoaded', function() {
+  const filterType = document.getElementById('filterType');
+  const inputPeriode = document.getElementById('inputPeriode');
+  const inputTanggal = document.getElementById('inputTanggal');
+
+  if (filterType && inputPeriode && inputTanggal) {
+    filterType.addEventListener('change', function() {
+      if (this.value === 'tanggal') {
+        inputPeriode.style.display = 'none';
+        inputPeriode.disabled = true;
+        inputTanggal.style.display = 'block';
+        inputTanggal.disabled = false;
+        inputTanggal.focus();
+      } else {
+        inputTanggal.style.display = 'none';
+        inputTanggal.disabled = true;
+        inputPeriode.style.display = 'block';
+        inputPeriode.disabled = false;
+        inputPeriode.focus();
+      }
+    });
+  }
+
+  // Tampilkan progress bar saat form import submit
+  const formImport = document.getElementById('formImport');
+  if (formImport) {
+    formImport.addEventListener('submit', function() {
+      document.getElementById('uploadProgress').style.display = 'block';
+      document.getElementById('btnImport').disabled = true;
+      document.getElementById('btnImport').innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Memproses...';
+    });
+  }
 });
 </script>
 @endpush

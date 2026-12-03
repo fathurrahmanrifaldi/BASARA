@@ -18,8 +18,8 @@
           <div class="stat-value">{{ number_format($totalNasabah) }}</div>
           <div class="stat-label">Total Nasabah</div>
         </div>
-        <div class="stat-icon" style="background:#e0e7ff">
-          <i class="bi bi-people-fill" style="color:#4f46e5"></i>
+        <div class="stat-icon" style="background:#dcfce7">
+          <i class="bi bi-people-fill" style="color:#16a34a"></i>
         </div>
       </div>
     </div>
@@ -74,10 +74,10 @@
 {{-- Bulan ini + penarikan menunggu --}}
 <div class="row g-3 mb-4">
   <div class="col-md-6">
-    <div class="stat-card" style="border-left:4px solid #4f46e5">
+    <div class="stat-card" style="border-left:4px solid #16a34a">
       <div class="d-flex align-items-center gap-3">
-        <div class="stat-icon" style="background:#e0e7ff;flex-shrink:0">
-          <i class="bi bi-calendar-month" style="color:#4f46e5"></i>
+        <div class="stat-icon" style="background:#dcfce7;flex-shrink:0">
+          <i class="bi bi-calendar-month" style="color:#16a34a"></i>
         </div>
         <div>
           <div style="font-size:11px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.5px">Setoran Bulan Ini</div>
@@ -107,7 +107,7 @@
   <div class="col-lg-8">
     <div class="table-card">
       <div class="card-header">
-        <h6><i class="bi bi-bar-chart-line me-2" style="color:#4f46e5"></i>Nilai Setoran 6 Bulan Terakhir</h6>
+        <h6><i class="bi bi-bar-chart-line me-2" style="color:#16a34a"></i>Nilai Setoran 6 Bulan Terakhir</h6>
       </div>
       <div style="padding:20px">
         <canvas id="chartSetoran" height="90"></canvas>
@@ -119,14 +119,14 @@
   <div class="col-lg-4">
     <div class="table-card h-100">
       <div class="card-header">
-        <h6><i class="bi bi-person-badge me-2" style="color:#4f46e5"></i>Petugas Lapangan</h6>
+        <h6><i class="bi bi-person-badge me-2" style="color:#16a34a"></i>Petugas Lapangan</h6>
         <a href="{{ route('super-admin.kelola-admin.index') }}"
-           class="btn btn-sm" style="background:#e0e7ff;color:#4f46e5;font-size:12px;font-weight:600">Kelola</a>
+           class="btn btn-sm" style="background:#dcfce7;color:#15803d;font-size:12px;font-weight:600">Kelola</a>
       </div>
       <div style="padding:12px">
         @forelse($admins as $admin)
         <div class="d-flex align-items-center gap-3 py-2" style="border-bottom:1px solid #f1f5f9">
-          <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#7c3aed);
+          <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#16a34a,#15803d);
                       display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px;flex-shrink:0">
             {{ strtoupper(substr($admin->name,0,1)) }}
           </div>
@@ -156,7 +156,7 @@
 {{-- ══ TRANSAKSI TERBARU ══════════════════════════════════════════════════ --}}
 <div class="table-card">
   <div class="card-header">
-    <h6><i class="bi bi-clock-history me-2" style="color:#4f46e5"></i>Transaksi Terbaru</h6>
+    <h6><i class="bi bi-clock-history me-2" style="color:#16a34a"></i>Transaksi Terbaru</h6>
   </div>
   <table class="table mb-0">
     <thead>
@@ -173,7 +173,7 @@
           <div style="font-weight:600;font-size:13px">{{ $t->nasabah->user->name ?? '-' }}</div>
         </td>
         <td style="font-size:13px;color:#64748b">{{ \Carbon\Carbon::parse($t->tanggal)->format('d M Y') }}</td>
-        <td class="text-end" style="font-weight:700;font-size:13px;color:#4f46e5">
+        <td class="text-end" style="font-weight:700;font-size:13px;color:#16a34a">
           Rp {{ number_format($t->total_nilai, 0, ',', '.') }}
         </td>
       </tr>
@@ -196,8 +196,8 @@ new Chart(ctx, {
     datasets: [{
       label: 'Nilai Setoran (Rp)',
       data: @json($chartNilai),
-      backgroundColor: 'rgba(79,70,229,.2)',
-      borderColor: '#4f46e5',
+      backgroundColor: 'rgba(22,163,74,.2)',
+      borderColor: '#16a34a',
       borderWidth: 2,
       borderRadius: 6,
       borderSkipped: false,

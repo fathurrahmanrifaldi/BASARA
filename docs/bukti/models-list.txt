@@ -1,0 +1,14 @@
+﻿
+Name                 
+----                 
+DetailTransaksi.php  
+KategoriSampah.php   
+Nasabah.php          
+PenarikanDana.php    
+Penilaian.php        
+PenjualanPengepul.php
+Publikasi.php        
+Transaksi.php        
+User.php             
+
+

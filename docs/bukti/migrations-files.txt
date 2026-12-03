@@ -1,0 +1,26 @@
+﻿
+Name                                                                  Length LastWriteTime        
+----                                                                  ------ -------------        
+0001_01_01_000000_create_users_table.php                                 662 5/6/2026 5:07:55 PM  
+0001_01_01_000001_create_cache_table.php                                 873 4/30/2026 6:32:17 PM 
+0001_01_01_000002_create_jobs_table.php                                 1813 4/30/2026 6:32:17 PM 
+2026_05_06_101253_create_nasabah_table.php                               645 10/14/2026 5:10:51 PM
+2026_05_06_101459_create_kategori_sampah_table.php                       694 5/6/2026 5:15:17 PM  
+2026_05_06_101554_create_transaksi_table.php                             739 5/6/2026 5:16:16 PM  
+2026_05_06_101635_create_detail_transaksi_table.php                      740 5/6/2026 5:16:44 PM  
+2026_05_06_101709_create_penilaian_table.php                             916 5/6/2026 5:17:19 PM  
+2026_05_07_040213_create_sessions_table.php                              783 5/7/2026 11:02:37 AM 
+2026_05_22_050347_add_status_and_google_id_to_users_table.php            830 6/7/2026 9:13:50 PM  
+2026_05_22_081500_update_penilaian_table_for_saw.php                    2665 10/14/2026 5:10:51 PM
+2026_05_31_125159_create_penjualan_pengepul_table.php                    759 6/7/2026 9:14:33 PM  
+2026_06_01_100048_make_alamat_and_no_hp_nullable_in_nasabah_table.php    760 6/7/2026 9:15:23 PM  
+2026_06_07_000001_create_penarikan_dana_table.php                       1184 6/9/2026 11:55:24 AM 
+2026_06_07_171327_add_email_verified_at_to_users_table.php              1233 6/9/2026 11:55:24 AM 
+2026_06_08_000001_add_super_admin_role_to_users_table.php                679 6/9/2026 11:55:24 AM 
+2026_06_29_000001_update_penilaian_skor_precision.php                    549 10/14/2026 5:10:51 PM
+2026_10_12_000001_drop_nik_from_nasabah_table.php                        657 10/14/2026 5:10:51 PM
+2026_10_14_000001_create_password_reset_tokens_table.php                 641 10/14/2026 5:10:51 PM
+2026_10_14_000002_create_publikasi_table.php                             933 10/14/2026 5:10:51 PM
+2026_10_21_094238_update_status_in_users_table.php                       635 10/21/2026 4:42:50 PM
+
+

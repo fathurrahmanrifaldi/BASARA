@@ -15,7 +15,8 @@
 </div>
 
 {{-- Demo Account Callout Card --}}
-<div class="demo-box">
+{{--
+    <div class="demo-box">
     <div class="demo-box-header">
         <span class="demo-pill">
             <i class="bi bi-shield-lock-fill"></i> Demo Akun Petugas
@@ -36,6 +37,7 @@
         </div>
     </div>
 </div>
+--}
 
 {{-- Alert Messages --}}
 @if(session('success'))

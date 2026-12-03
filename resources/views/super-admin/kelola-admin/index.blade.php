@@ -11,14 +11,14 @@
   </div>
   <a href="{{ route('super-admin.kelola-admin.create') }}"
      class="btn d-flex align-items-center gap-2"
-     style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-weight:600;border:none;padding:9px 18px;border-radius:10px;box-shadow:0 4px 12px rgba(79,70,229,.35)">
+     style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;font-weight:600;border:none;padding:9px 18px;border-radius:10px;box-shadow:0 4px 12px rgba(22,163,74,.3)">
     <i class="bi bi-person-plus-fill"></i> Tambah Petugas
   </a>
 </div>
 
 <div class="table-card">
   <div class="card-header">
-    <h6><i class="bi bi-people me-2" style="color:#4f46e5"></i>Daftar Petugas ({{ $admins->count() }} orang)</h6>
+    <h6><i class="bi bi-people me-2" style="color:#16a34a"></i>Daftar Petugas ({{ $admins->count() }} orang)</h6>
   </div>
   <table class="table mb-0">
     <thead>
@@ -38,7 +38,7 @@
         <td>
           <div class="d-flex align-items-center gap-3">
             <div style="width:36px;height:36px;border-radius:50%;
-                        background:linear-gradient(135deg,#4f46e5,#7c3aed);
+                        background:linear-gradient(135deg,#16a34a,#15803d);
                         display:flex;align-items:center;justify-content:center;
                         color:#fff;font-weight:700;font-size:13px;flex-shrink:0">
               {{ strtoupper(substr($admin->name,0,1)) }}
@@ -67,7 +67,7 @@
           <div class="d-flex justify-content-center gap-2">
             {{-- Edit --}}
             <a href="{{ route('super-admin.kelola-admin.edit', $admin) }}"
-               class="btn btn-sm" style="background:#e0e7ff;color:#4f46e5;font-weight:600;border:none;border-radius:8px"
+               class="btn btn-sm" style="background:#dcfce7;color:#15803d;font-weight:600;border:none;border-radius:8px"
                title="Edit">
               <i class="bi bi-pencil-fill"></i>
             </a>
@@ -106,7 +106,7 @@
           <i class="bi bi-person-x" style="font-size:40px;color:#cbd5e1;display:block;margin-bottom:10px"></i>
           <div style="color:#94a3b8;font-size:14px">Belum ada petugas lapangan terdaftar</div>
           <a href="{{ route('super-admin.kelola-admin.create') }}" class="btn btn-sm mt-3"
-             style="background:#4f46e5;color:#fff;border-radius:8px">Tambah Sekarang</a>
+             style="background:#16a34a;color:#fff;border-radius:8px">Tambah Sekarang</a>
         </td>
       </tr>
       @endforelse

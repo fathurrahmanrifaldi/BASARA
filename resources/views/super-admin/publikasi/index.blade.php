@@ -18,15 +18,15 @@
   </div>
   <a href="{{ route('super-admin.publikasi.create') }}"
      class="btn d-flex align-items-center gap-2"
-     style="background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-weight:600;
-            border:none;padding:9px 18px;border-radius:10px;box-shadow:0 4px 12px rgba(79,70,229,.35)">
+     style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;font-weight:600;
+            border:none;padding:9px 18px;border-radius:10px;box-shadow:0 4px 12px rgba(22,163,74,.3)">
     <i class="bi bi-plus-circle-fill"></i> Tambah Publikasi Baru
   </a>
 </div>
 
 <div class="table-card">
   <div class="card-header d-flex justify-content-between align-items-center">
-    <h6><i class="bi bi-newspaper me-2" style="color:#4f46e5"></i>Daftar Publikasi ({{ $publikasi->total() }})</h6>
+    <h6><i class="bi bi-newspaper me-2" style="color:#16a34a"></i>Daftar Publikasi ({{ $publikasi->total() }})</h6>
   </div>
   <div class="table-responsive">
     <table class="table mb-0 align-middle">
@@ -86,7 +86,7 @@
               @endif
               <a href="{{ route('super-admin.publikasi.edit', $item) }}"
                  class="btn btn-sm" title="Edit"
-                 style="background:#eef2ff;color:#4f46e5;border:1px solid #c7d2fe;border-radius:7px;padding:4px 9px">
+                 style="background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;border-radius:7px;padding:4px 9px">
                 <i class="bi bi-pencil"></i>
               </a>
               <form method="POST" action="{{ route('super-admin.publikasi.destroy', $item) }}"
