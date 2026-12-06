@@ -57,6 +57,9 @@
         @enderror
     </div>
 
+    {{-- Cloudflare Turnstile (aktif otomatis jika env diset) --}}
+    <x-turnstile />
+
     {{-- Submit Button --}}
     <button type="submit" class="btn-primary-action mb-4">
         <i class="bi bi-send-fill"></i>

@@ -24,11 +24,7 @@ class GoogleController extends Controller
         try {
             $googleUser = Socialite::driver('google')->user();
         } catch (\Laravel\Socialite\Two\InvalidStateException $e) {
-            try {
-                $googleUser = Socialite::driver('google')->stateless()->user();
-            } catch (\Exception $ex) {
-                return redirect()->route('login')->with('error', 'Sesi autentikasi Google kedaluwarsa. Silakan coba lagi.');
-            }
+            return redirect()->route('login')->with('error', 'Sesi autentikasi Google kedaluwarsa. Silakan coba lagi.');
         } catch (\Exception $e) {
             return redirect()->route('login')->with('error', 'Gagal login menggunakan Google. Silakan coba lagi.');
         }
@@ -41,8 +37,8 @@ class GoogleController extends Controller
         $user = User::where('email', $googleUser->getEmail())->first();
 
         if ($user) {
-            // Cek status akun
-            if ($user->status === 'nonaktif') {
+            // Cek status akun (whitelist)
+            if (!$user->isAktif()) {
                 return redirect()->route('login')
                     ->with('error', 'Akun Anda telah dinonaktifkan. Hubungi Ketua RW untuk informasi lebih lanjut.');
             }

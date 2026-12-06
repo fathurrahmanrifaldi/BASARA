@@ -128,6 +128,7 @@
 {{-- Tombol Kirim Ulang --}}
 <form method="POST" action="{{ route('verification.resend') }}" id="resend-form">
     @csrf
+    <x-turnstile />
     <button type="submit" class="btn-primary-action mb-2" id="resend-btn">
         <i class="bi bi-send-fill"></i>
         <span id="btn-text">Kirim Ulang Email Verifikasi</span>
@@ -136,7 +137,7 @@
 
 <div id="countdown-wrap" class="countdown-note d-none">
     <i class="bi bi-clock me-1"></i>
-    Kirim ulang dapat dilakukan dalam <strong id="countdown" class="text-success">60</strong> detik
+    Kirim ulang dapat dilakukan dalam <strong id="countdown" class="text-success">0</strong> detik
 </div>
 
 <div class="auth-divider">atau</div>
@@ -159,8 +160,12 @@ const btnText    = document.getElementById('btn-text');
 const countdownWrap = document.getElementById('countdown-wrap');
 const countdownEl   = document.getElementById('countdown');
 
-@if(session('resent'))
-    startCooldown();
+@php
+    $initialCooldown = (int) ($cooldownSeconds ?? (session('resent') ? 120 : 0));
+@endphp
+
+@if($initialCooldown > 0)
+    startCooldown({{ $initialCooldown }});
 @endif
 
 if (resendForm) {
@@ -172,11 +177,11 @@ if (resendForm) {
     });
 }
 
-function startCooldown() {
-    if (!resendBtn || !countdownWrap || !countdownEl) return;
+function startCooldown(initialSeconds = 120) {
+    if (!resendBtn || !countdownWrap || !countdownEl || initialSeconds <= 0) return;
     resendBtn.disabled = true;
     countdownWrap.classList.remove('d-none');
-    let secs = 60;
+    let secs = initialSeconds;
     countdownEl.textContent = secs;
 
     const timer = setInterval(() => {

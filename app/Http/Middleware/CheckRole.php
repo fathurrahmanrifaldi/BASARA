@@ -18,8 +18,8 @@ class CheckRole {
 
         $user = auth()->user();
 
-        // Jika akun dinonaktifkan oleh Super Admin, paksa logout
-        if ($user->status === 'nonaktif') {
+        // Jika akun dinonaktifkan atau belum disetujui, paksa logout
+        if (!$user->isAktif()) {
             auth()->logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();

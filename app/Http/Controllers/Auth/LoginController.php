@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Rules\TurnstileValid;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 
@@ -23,6 +24,32 @@ class LoginController extends Controller
         $this->middleware('throttle:5,1')->only('login');
     }
 
+    /**
+     * Validasi login termasuk verifikasi Cloudflare Turnstile jika aktif.
+     */
+    protected function validateLogin(Request $request)
+    {
+        $request->validate([
+            $this->username()     => 'required|string',
+            'password'            => 'required|string',
+            'cf-turnstile-response' => [new TurnstileValid($request->ip())],
+        ]);
+    }
+
+    /**
+     * Blokir akun yang berstatus nonaktif segera setelah autentikasi berhasil.
+     */
+    protected function authenticated(Request $request, $user)
+    {
+        if (!$user->isAktif()) {
+            $this->guard()->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')
+                ->with('error', 'Akun Anda telah dinonaktifkan. Hubungi Ketua RW untuk informasi lebih lanjut.');
+        }
+    }
 
     /**
      * Override pesan terlalu banyak percobaan login (Bahasa Indonesia).

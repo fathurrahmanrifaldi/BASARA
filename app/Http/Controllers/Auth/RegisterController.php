@@ -4,12 +4,16 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Rules\NotDisposableEmail;
+use App\Rules\TurnstileValid;
+use App\Services\EmailQuotaGuard;
 use Illuminate\Foundation\Auth\RegistersUsers;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 class RegisterController extends Controller
 {
@@ -24,6 +28,7 @@ class RegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest');
+        $this->middleware('throttle:auth-register')->only('register');
     }
 
     /**
@@ -33,21 +38,31 @@ class RegisterController extends Controller
     {
         return Validator::make($data, [
             'name'     => ['required', 'string', 'max:255'],
-            'email'    => ['required', 'string', 'email', 'max:255', Rule::unique('users')->whereNotNull('email_verified_at')],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'email'    => [
+                'required',
+                'string',
+                'email',
+                'max:255',
+                new NotDisposableEmail(),
+                Rule::unique('users')->whereNotNull('email_verified_at'),
+            ],
+            'password' => ['required', 'string', 'confirmed', Password::min(8)->letters()->numbers()],
             'no_hp'    => ['nullable', 'string', 'max:15'],
             'alamat'   => ['nullable', 'string'],
+            'cf-turnstile-response' => [new TurnstileValid(request()->ip())],
         ], [
-            'name.required'     => 'Nama lengkap wajib diisi.',
-            'email.required'    => 'Alamat email wajib diisi.',
-            'email.unique'      => 'Email ini sudah terdaftar dan terverifikasi. Silakan login.',
-            'password.min'      => 'Password minimal 8 karakter.',
-            'password.confirmed'=> 'Konfirmasi password tidak cocok.',
+            'name.required'      => 'Nama lengkap wajib diisi.',
+            'email.required'     => 'Alamat email wajib diisi.',
+            'email.unique'       => 'Email ini sudah terdaftar dan terverifikasi. Silakan login.',
+            'password.min'       => 'Password minimal 8 karakter.',
+            'password.letters'   => 'Password harus mengandung minimal 1 huruf.',
+            'password.numbers'   => 'Password harus mengandung minimal 1 angka.',
+            'password.confirmed' => 'Konfirmasi password tidak cocok.',
         ]);
     }
 
     /**
-     * Override register: buat user, login, redirect ke halaman verifikasi email.
+     * Override register: buat user, login, dan kirim email verifikasi secara aman dengan guard kuota.
      */
     public function register(Request $request)
     {
@@ -62,12 +77,33 @@ class RegisterController extends Controller
             return back()->with('error', 'Terjadi kesalahan saat registrasi. Silakan coba lagi.')->withInput();
         }
 
-        // Login user, lalu kirim email verifikasi (MustVerifyEmail otomatis)
         $this->guard()->login($user);
-        $user->sendEmailVerificationNotification();
 
-        // Redirect ke halaman "cek email kamu"
-        return redirect()->route('verification.notice');
+        $emailGuard = app(EmailQuotaGuard::class);
+        $result = $emailGuard->attempt(
+            purpose: 'verify',
+            email: $user->email,
+            ip: (string) $request->ip(),
+            sendCallback: function () use ($user) {
+                $user->sendEmailVerificationNotification();
+                return true;
+            },
+            cooldownSeconds: 120,
+            ipHourlyLimit: 3,
+        );
+
+        if ($result['sent']) {
+            return redirect()->route('verification.notice')->with('resent', true);
+        }
+
+        $warning = match ($result['reason']) {
+            'cooldown'    => "Email verifikasi baru saja dikirim ke alamat ini. Silakan periksa inbox/spam atau tunggu {$result['retry_after']} detik untuk mengirim ulang.",
+            'daily_limit' => 'Batas pengiriman email harian sedang penuh. Silakan keluar lalu daftar cepat menggunakan akun Google, atau coba lagi besok.',
+            'ip_limit'    => 'Batas pengiriman email sementara dari jaringan Anda tercapai. Silakan coba lagi dalam 1 jam atau daftar menggunakan Google.',
+            default       => 'Akun Anda berhasil dibuat, namun email verifikasi belum dapat dikirim saat ini. Silakan coba klik Kirim Ulang beberapa saat lagi.',
+        };
+
+        return redirect()->route('verification.notice')->with('resend_error', $warning);
     }
 
     /**

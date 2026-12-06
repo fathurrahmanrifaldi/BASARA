@@ -115,7 +115,7 @@
     </div>
 
     {{-- Remember Me --}}
-    <div class="mb-4">
+    <div class="mb-3">
         <div class="form-check">
             <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
             <label class="form-check-label" for="remember">
@@ -123,6 +123,9 @@
             </label>
         </div>
     </div>
+
+    {{-- Cloudflare Turnstile (aktif otomatis jika env diset) --}}
+    <x-turnstile />
 
     {{-- Submit Button --}}
     <button type="submit" class="btn-primary-action mb-3">

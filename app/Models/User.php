@@ -27,7 +27,7 @@ class User extends Authenticatable implements MustVerifyEmail {
 
     /** Cek apakah akun sedang aktif */
     public function isAktif(): bool {
-        return $this->status !== 'nonaktif';
+        return in_array($this->status, ['approved', 'aktif'], true);
     }
 
     /** Cek apakah email sudah terverifikasi */

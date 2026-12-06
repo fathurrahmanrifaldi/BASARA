@@ -67,6 +67,11 @@ class KelolaAdminController extends Controller
             'email' => $request->email,
         ];
 
+        // Jika email berubah, lepaskan tautan Google ID lama agar tidak mismatch
+        if ($kelolaAdmin->email !== $request->email) {
+            $data['google_id'] = null;
+        }
+
         if ($request->filled('password')) {
             $data['password'] = Hash::make($request->password);
         }

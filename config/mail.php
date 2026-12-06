@@ -115,4 +115,16 @@ return [
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Daily Outgoing Email Safety Limit
+    |--------------------------------------------------------------------------
+    |
+    | Guard aplikasi agar pengiriman email harian tidak melebihi batas paket
+    | gratis Resend (100/hari UTC). Default 85 menyisakan buffer darurat.
+    |
+    */
+
+    'daily_limit' => (int) env('MAIL_DAILY_LIMIT', 85),
+
 ];
