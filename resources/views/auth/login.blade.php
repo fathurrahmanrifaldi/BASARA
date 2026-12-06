@@ -7,9 +7,6 @@
 
 @section('content')
 <div class="auth-header">
-    <div class="auth-badge-icon">
-        <i class="bi bi-box-arrow-in-right"></i>
-    </div>
     <h3 class="auth-title">Masuk ke Akun</h3>
     <p class="auth-subtitle">Silakan masukkan email dan password terdaftar Anda</p>
 </div>

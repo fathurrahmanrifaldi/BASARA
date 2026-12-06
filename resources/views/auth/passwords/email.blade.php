@@ -7,9 +7,6 @@
 
 @section('content')
 <div class="auth-header">
-    <div class="auth-badge-icon">
-        <i class="bi bi-key-fill"></i>
-    </div>
     <h3 class="auth-title">Lupa Password?</h3>
     <p class="auth-subtitle">Masukkan alamat email terdaftar untuk menerima link reset kata sandi</p>
 </div>

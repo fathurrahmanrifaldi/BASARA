@@ -8,9 +8,6 @@
 
 @section('content')
 <div class="auth-header">
-    <div class="auth-badge-icon">
-        <i class="bi bi-person-plus-fill"></i>
-    </div>
     <h3 class="auth-title">Registrasi Akun Baru</h3>
     <p class="auth-subtitle">Isi data di bawah ini untuk membuat akun nasabah Bank Sampah</p>
 </div>
